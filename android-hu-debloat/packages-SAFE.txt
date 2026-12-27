@@ -1,0 +1,137 @@
+# AGGRESSIVE TARGET: keep Radio + Bluetooth only.
+# DELETE a line only if you decide you still need that app.
+# Scripts skip packages that are not installed, and NEVER touch KEEP list /
+# names containing: bluetooth, telecom, radio, fmradio, fm., mcu, canbus
+#
+# Run dump-packages first. Add any vendor junk from out\packages-all.txt here
+# AFTER confirming it is NOT radio / BT / MCU / canbus.
+
+# --- Browsers / web junk ---
+com.android.browser
+com.android.chrome
+com.chrome.beta
+com.chrome.dev
+com.chrome.canary
+com.android.htmlviewer
+com.opera.browser
+com.opera.mini.native
+com.UCMobile.intl
+com.uc.browser.en
+com.android.bookmarkprovider
+com.android.partnersetup
+
+# --- Video / streaming / heavy media UIs ---
+com.android.gallery3d
+com.google.android.videos
+com.google.android.youtube
+com.google.android.apps.youtube.music
+com.netflix.mediaclient
+com.spotify.music
+com.nwd.android.video.ui
+com.android.music
+com.google.android.music
+com.android.soundrecorder
+com.mediatek.videoplayer
+com.mediatek.gallery3d
+com.nwd.android.music.ui
+com.android.mediacenter
+
+# --- App stores / marketplaces ---
+com.android.vending
+com.xiaomi.mipicks
+com.sec.android.app.samsungapps
+com.huawei.appmarket
+com.oppo.market
+com.heytap.market
+com.amazon.mShop.android.shopping
+com.amazon.appmanager
+com.nwd.carstore.service
+
+# --- Google apps / maps / nav / telemetry (not radio, not BT) ---
+com.google.android.gms.location.history
+com.google.android.apps.tachyon
+com.google.android.feedback
+com.google.android.googlequicksearchbox
+com.google.android.apps.docs
+com.google.android.apps.photos
+com.google.android.apps.maps
+com.google.android.gm
+com.google.android.tts
+com.google.android.marvin.talkback
+com.google.android.printservice.recommendation
+com.google.android.onetimeinitializer
+com.google.android.setupwizard
+com.google.android.apps.restore
+com.google.android.apps.wellbeing
+com.google.android.projection.gearhead
+com.google.android.apps.turbo
+com.google.android.syncadapters.calendar
+com.google.android.syncadapters.contacts
+com.google.android.partnersetup
+com.google.android.apps.messaging
+com.google.android.gms
+com.google.android.gsf
+com.google.android.gsf.login
+
+# --- Weather / widgets / themes / wallpaper ---
+com.android.wallpaper.livepicker
+com.android.wallpaperbackup
+com.android.wallpapercropper
+com.android.dreams.basic
+com.android.dreams.phototable
+com.android.theme.picker
+com.huawei.android.totemweather
+
+# --- Email / calendar / notes / calculator / desk tools ---
+com.android.email
+com.android.calendar
+com.google.android.calendar
+com.android.calculator2
+com.android.deskclock
+com.example.android.notepad
+com.android.stk
+com.android.printspooler
+
+# --- Social / OEM junk ---
+com.facebook.katana
+com.facebook.system
+com.facebook.appmanager
+com.facebook.services
+com.instagram.android
+com.zhiliaoapp.musically
+com.ss.android.ugc.aweme
+com.tencent.mm
+com.sina.weibo
+com.eg.android.AlipayGphone
+com.taobao.taobao
+com.jingdong.app.mall
+com.booking
+
+# --- Car-HU ad / guide / dual-app junk (NOT radio) ---
+com.nwd.carad.service
+com.nwd.guidebookskin
+com.nwd.voice.analyze
+com.nwd.weiweiclient
+com.nwd.mycar
+com.nwd.filemanager
+com.allwinnertech.packageoverride
+com.softwinner.awmanager
+com.android.launcher.theme
+
+# --- Debugging / CTS / feedback ---
+com.android.traceur
+com.android.cts.ctsshim
+com.android.cts.priv.ctsshim
+com.android.egg
+com.android.backupconfirm
+com.android.calllogbackup
+com.android.sharedstoragebackup
+com.android.statementservice
+com.mediatek.filemanager
+
+# --- Stock launchers (install a tiny replacement FIRST, or home = black screen) ---
+# Uncomment after a replacement launcher is installed + set as default:
+# com.android.launcher3
+# com.android.launcher2
+# com.google.android.apps.nexuslauncher
+# com.huawei.android.launcher
