@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Happy crocheting — Group 4</title>
+  <style>
+    @font-face {
+      font-family: "Fraunces";
+      src: url("fonts/fraunces.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Fraunces";
+      src: url("fonts/fraunces-italic.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Outfit";
+      src: url("fonts/outfit.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Plex";
+      src: url("fonts/plex-mono.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --paper: #f4efe7;
+      --ink: #241c17;
+      --muted: #6f645b;
+      --faint: #8d8176;
+      --line: #e4d8cb;
+      --card: #fbf8f4;
+      --terra: #b24b34;
+      --sage: #3e5642;
+      --sage-soft: #e7efe6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #d9d1c6;
+      color: var(--ink);
+      font-family: "Outfit", "Segoe UI", sans-serif;
+      font-weight: 400;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    @page { size: A4; margin: 0; }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 13mm 15mm 11mm;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7mm;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 2.4mm;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .dots { display: flex; gap: 1.3mm; }
+    .dots i {
+      width: 2.3mm;
+      height: 2.3mm;
+      border-radius: 50%;
+      display: block;
+    }
+    .pill {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 1.4mm 3mm;
+      border-radius: 99px;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 560;
+      font-style: italic;
+      font-size: 38px;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .dek {
+      margin: 3.2mm 0 0;
+      max-width: 132mm;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .hero {
+      margin-top: 6mm;
+      width: 100%;
+      height: 78mm;
+      object-fit: cover;
+      object-position: center 62%;
+      border-radius: 3.5mm;
+      display: block;
+    }
+
+    .section-label {
+      margin: 6.5mm 0 4mm;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--terra);
+    }
+
+    .groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 10mm;
+      row-gap: 7mm;
+    }
+    .group h2 {
+      margin: 0 0 2.6mm;
+      font-family: "Outfit", sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+    .item {
+      display: grid;
+      grid-template-columns: 4.2mm 1fr;
+      column-gap: 2.8mm;
+      align-items: start;
+      margin: 0 0 2.8mm;
+    }
+    .box {
+      width: 3.5mm;
+      height: 3.5mm;
+      margin-top: 0.7mm;
+      border: 0.4mm solid var(--sage);
+      border-radius: 0.7mm;
+    }
+    .item p { margin: 0; font-size: 13.5px; line-height: 1.35; }
+    .item span { color: var(--muted); }
+
+    .closer + .foot,
+    .signoff + .foot { margin-top: 5mm; }
+    .foot {
+      margin-top: auto;
+      padding-top: 4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 0.3mm solid var(--line);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--faint);
+    }
+    .foot strong {
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      font-size: 10px;
+    }
+
+    /* page 2 */
+    .lead-row { margin-bottom: 5mm; }
+    .lead-row h1 { font-size: 36px; }
+    .strip {
+      width: 100%;
+      height: 28mm;
+      object-fit: cover;
+      object-position: center 45%;
+      border-radius: 3.2mm;
+      display: block;
+      margin-bottom: 5mm;
+    }
+    .fees {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.6mm;
+    }
+    .fee {
+      background: var(--card);
+      border: 0.3mm solid var(--line);
+      border-radius: 3.2mm;
+      padding: 4.4mm 5mm 4.6mm;
+      min-height: 34mm;
+    }
+    .fee.yours {
+      background: #f7f4ee;
+      border-color: #c9d4c6;
+      box-shadow: inset 1.1mm 0 0 var(--sage);
+    }
+    .fee .who {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .fee .price {
+      margin: 1.6mm 0 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 560;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .fee .price small {
+      font-family: "Outfit", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--muted);
+      margin-left: 1mm;
+    }
+    .fee .meta {
+      margin: 2.2mm 0 0;
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 2.4mm;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    .rules { margin-top: 6mm; }
+    .rule {
+      display: grid;
+      grid-template-columns: 8mm 1fr;
+      gap: 3mm;
+      align-items: start;
+      padding: 2.5mm 0;
+      border-top: 0.25mm solid var(--line);
+    }
+    .rule:last-child { border-bottom: 0.25mm solid var(--line); }
+    .num {
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--terra);
+      line-height: 1.2;
+    }
+    .rule p { margin: 0.4mm 0 0; font-size: 13px; line-height: 1.4; }
+
+    /* page 3 */
+    .when {
+      display: grid;
+      grid-template-columns: 1fr 46mm;
+      gap: 8mm;
+      align-items: center;
+    }
+    .when h1 { font-size: 46px; }
+    .time {
+      margin: 2mm 0 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 560;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+    }
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      margin-top: 4mm;
+    }
+    .fact {
+      background: var(--card);
+      border: 0.3mm solid var(--line);
+      border-radius: 99px;
+      padding: 1.5mm 3.4mm;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .portrait {
+      width: 46mm;
+      height: 46mm;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .pay {
+      margin-top: 7mm;
+      background: var(--card);
+      border-radius: 3.5mm;
+      border: 0.3mm solid var(--line);
+      padding: 5.5mm 6mm 5.5mm;
+    }
+    .pay h2 {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--terra);
+    }
+    .name {
+      margin: 2.2mm 0 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 26px;
+      font-weight: 560;
+      letter-spacing: 0.01em;
+    }
+    .bank {
+      margin: 1mm 0 4.5mm;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: 0.8fr 1.4fr;
+      gap: 4mm;
+    }
+    .field label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--faint);
+      margin-bottom: 1.4mm;
+    }
+    .field code {
+      font-family: "Plex", ui-monospace, monospace;
+      font-size: 17px;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+    .note {
+      margin: 4.5mm 0 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .social {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 28mm 1fr;
+      gap: 5mm;
+      align-items: center;
+    }
+    .qr {
+      width: 28mm;
+      height: 28mm;
+      background: white;
+      border-radius: 2.4mm;
+      padding: 1.6mm;
+      border: 0.3mm solid var(--line);
+    }
+    .qr img { width: 100%; height: 100%; display: block; }
+    .social h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-weight: 520;
+      font-size: 26px;
+    }
+    .handle {
+      margin: 1mm 0 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .url {
+      margin: 0.6mm 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .signoff {
+      margin-top: 5mm;
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+    }
+    .closer {
+      margin-top: auto;
+      padding-top: 6mm;
+      font-family: "Fraunces", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+    }
+    .closer span {
+      display: block;
+      margin-top: 1.2mm;
+      font-family: "Outfit", sans-serif;
+      font-style: normal;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    @media screen {
+      body { padding: 8mm 0; }
+      .page { box-shadow: 0 8px 30px rgba(40, 30, 20, 0.12); margin-bottom: 8mm; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <header class="top">
+      <div class="brand">
+        <span class="dots" aria-hidden="true">
+          <i style="background:#c4624a"></i>
+          <i style="background:#e0b08a"></i>
+          <i style="background:#6e8b62"></i>
+          <i style="background:#efe2c4"></i>
+        </span>
+        Mark Makerz
+      </div>
+      <div class="pill">Group 4</div>
+    </header>
+
+    <h1>Happy crocheting</h1>
+    <p class="dek">Please note this once, and keep your bag ready. Tick the list before you leave home.</p>
+    <img class="hero" src="yarn-still-life.jpg" alt="Wool yarn and a crochet hook" />
+
+    <p class="section-label">What to bring</p>
+    <div class="groups">
+      <div class="group">
+        <h2>Yarn and hooks</h2>
+        <div class="item"><i class="box"></i><p>A few nice colours of wool yarn <span>(Bally)</span></p></div>
+        <div class="item"><i class="box"></i><p>Crochet hooks, 2 mm, 2.5 mm and 3 mm, <span>with a rubber grip</span></p></div>
+      </div>
+      <div class="group">
+        <h2>Thread and needles</h2>
+        <div class="item"><i class="box"></i><p>Sewing thread <span>to match the yarn</span></p></div>
+        <div class="item"><i class="box"></i><p>Sewing needle</p></div>
+        <div class="item"><i class="box"></i><p>Metal tapestry needle</p></div>
+      </div>
+      <div class="group">
+        <h2>For the projects</h2>
+        <div class="item"><i class="box"></i><p>Stitch markers</p></div>
+        <div class="item"><i class="box"></i><p>A few hair ties</p></div>
+        <div class="item"><i class="box"></i><p>A few key-chain rings</p></div>
+        <div class="item"><i class="box"></i><p>Fiber filling</p></div>
+        <div class="item"><i class="box"></i><p>UHU liquid glue</p></div>
+      </div>
+      <div class="group">
+        <h2>Always in the bag</h2>
+        <div class="item"><i class="box"></i><p>A pair of scissors</p></div>
+        <div class="item"><i class="box"></i><p>Notebook and pen</p></div>
+      </div>
+    </div>
+
+    <p class="closer">Keep this with your bag.<span>Wednesday, 4:00–6:00 pm. Fees, rules, and payment are on the next pages.</span></p>
+
+    <footer class="foot">
+      <span>Tasneem Murtaza</span>
+      <span><strong>01</strong>&nbsp;&nbsp;What to bring</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header class="top">
+      <div class="brand">
+        <span class="dots" aria-hidden="true">
+          <i style="background:#c4624a"></i>
+          <i style="background:#e0b08a"></i>
+          <i style="background:#6e8b62"></i>
+          <i style="background:#efe2c4"></i>
+        </span>
+        Mark Makerz
+      </div>
+      <div class="pill">Fees and rules</div>
+    </header>
+
+    <div class="lead-row">
+      <h1>Fees</h1>
+      <p class="dek">Monthly fees are paid in the first class of the month.</p>
+    </div>
+    <img class="strip" src="supplies-flatlay.jpg" alt="Hooks, yarn, scissors and stitch markers" />
+
+    <div class="fees">
+      <article class="fee">
+        <p class="who">Group 1</p>
+        <p class="price">Rs 4,000 <small>/ month</small></p>
+        <p class="meta">8 classes · 1.5 hours each</p>
+      </article>
+      <article class="fee yours">
+        <p class="who">Groups 2, 3 and 4</p>
+        <p class="price">Rs 2,500 <small>/ month</small></p>
+        <p class="meta">4 classes · 2 hours each</p>
+        <p class="tag">Group 4 is on this plan</p>
+      </article>
+      <article class="fee">
+        <p class="who">Single class, with a group</p>
+        <p class="price">Rs 1,000 <small>/ class</small></p>
+        <p class="meta">1.5 hours</p>
+      </article>
+      <article class="fee">
+        <p class="who">Single class, individual</p>
+        <p class="price">Rs 3,000 <small>/ class</small></p>
+        <p class="meta">1.5 hours</p>
+      </article>
+    </div>
+
+    <div class="rules">
+      <p class="section-label" style="margin-top:0">Class rules</p>
+      <div class="rule"><span class="num">1</span><p>Please bring the proper materials in the class according to your project.</p></div>
+      <div class="rule"><span class="num">2</span><p>Fees must be paid in the first class of the month. A penalty of Rs 500 will be charged after the second class.</p></div>
+      <div class="rule"><span class="num">3</span><p>Pick-up must be on time. Strictly.</p></div>
+      <div class="rule"><span class="num">4</span><p>No compensation of the class due to the student’s absence.</p></div>
+      <div class="rule"><span class="num">5</span><p>New projects must be discussed at least 2 days prior to the class.</p></div>
+    </div>
+
+    <footer class="foot">
+      <span>Tasneem Murtaza</span>
+      <span><strong>02</strong>&nbsp;&nbsp;Fees and rules</span>
+    </footer>
+  </section>
+
+  <section class="page">
+    <header class="top">
+      <div class="brand">
+        <span class="dots" aria-hidden="true">
+          <i style="background:#c4624a"></i>
+          <i style="background:#e0b08a"></i>
+          <i style="background:#6e8b62"></i>
+          <i style="background:#efe2c4"></i>
+        </span>
+        Mark Makerz
+      </div>
+      <div class="pill">Group 4</div>
+    </header>
+
+    <div class="when">
+      <div>
+        <p class="section-label" style="margin-top:0">Your class</p>
+        <h1>Wednesday</h1>
+        <p class="time">4:00 – 6:00 pm</p>
+        <div class="facts">
+          <span class="fact">4 classes a month</span>
+          <span class="fact">2 hours each</span>
+          <span class="fact">Rs 2,500 / month</span>
+        </div>
+      </div>
+      <img class="portrait" src="yarn-ball.jpg" alt="A ball of wool yarn" />
+    </div>
+
+    <div class="pay">
+      <h2>Where to pay</h2>
+      <p class="name">Tasneem Murtaza</p>
+      <p class="bank">JS Bank · Clifton Branch</p>
+      <div class="fields">
+        <div class="field">
+          <label>Account number</label>
+          <code>0001445099</code>
+        </div>
+        <div class="field">
+          <label>IBAN</label>
+          <code>PK59JSBL9502000001445099</code>
+        </div>
+      </div>
+      <p class="note">Account name on the transfer: TASNEEM MURTAZA. Pay in the first class of the month. After the second class, a penalty of Rs 500 is charged.</p>
+    </div>
+
+    <div class="social">
+      <div class="qr"><img src="instagram-qr.png" alt="QR code for the Instagram page" /></div>
+      <div>
+        <h2>See the work</h2>
+        <p class="handle">@mark.makerz</p>
+        <p class="url">instagram.com/mark.makerz</p>
+      </div>
+    </div>
+    <p class="signoff">Happy crocheting</p>
+
+    <footer class="foot">
+      <span>Tasneem Murtaza</span>
+      <span><strong>03</strong>&nbsp;&nbsp;Class and payment</span>
+    </footer>
+  </section>
+</body>
+</html>
